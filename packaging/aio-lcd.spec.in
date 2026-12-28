@@ -36,5 +36,8 @@ udevadm control --reload-rules 2>/dev/null || true
 %{_datadir}/applications/aio-lcd-gui.desktop
 
 %changelog
-* Thu Sep 17 2026 erwan690 <noreply@github.com> - @VERSION@-1
+* Mon Dec 28 2026 erwan690 <noreply@github.com> - 0.1.1-1
+- Fix NVIDIA GPU temp reading 0 when nvidia-smi reports decimals
+
+* Thu Sep 17 2026 erwan690 <noreply@github.com> - 0.1.0-1
 - Initial package

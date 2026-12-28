@@ -98,7 +98,8 @@ def _gpu_nvidia(index):
             ["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"],
             capture_output=True, text=True, timeout=2).stdout.strip()
         lines = out.splitlines()
-        return min(99, int(lines[index]))
+        # newer drivers report decimals ("33.34"), older ones integers
+        return min(99, int(float(lines[index])))
     except Exception:
         return 0
 
